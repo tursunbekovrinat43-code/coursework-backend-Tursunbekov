@@ -1,0 +1,38 @@
+openapi: 3.0.0
+info:
+  title: API Портфолио
+  version: 1.0.0
+  description: Документация для Backend-приложения
+paths:
+  /api/projects:
+    get:
+      summary: Получить все проекты
+      responses:
+        '200':
+          description: Успешный ответ
+    post:
+      summary: Создать проект (требуется токен админа)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+      responses:
+        '201':
+          description: Создано
+        '401':
+          description: Нет токена
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
